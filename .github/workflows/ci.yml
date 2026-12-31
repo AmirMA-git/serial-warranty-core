@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  php-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lint PHP 8.3 Sources
+        run: |
+          php -l src/SerialEngine.php
+          php -l public/api.php
+          php -l tests/SerialEngineTest.php
+      - name: Execute Serial Engine Assertions
+        run: php -d zend.assertions=1 tests/SerialEngineTest.php

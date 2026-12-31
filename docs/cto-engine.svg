@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 240" width="1120" height="240" role="img" aria-label="CTO Commerce Warranty Engine Architecture">
+  <rect width="1120" height="240" fill="#0D0C0D"/>
+  <rect x="0.5" y="0.5" width="1119" height="239" fill="none" stroke="#2C2629"/>
+  <rect x="0" y="0" width="1120" height="3" fill="#B66D77"/>
+  <text x="28" y="34" fill="#E8B1B9" font-family="ui-monospace, Menlo, monospace" font-size="11.5" letter-spacing="1.6">CTO-COMMERCE-WARRANTY-ENGINE // CRYPTOGRAPHIC ANTI-COUNTERFEIT ARCHITECTURE</text>
+
+  <g transform="translate(28,58)">
+    <rect width="315" height="145" fill="#151315" stroke="#B66D77"/>
+    <text x="16" y="26" fill="#E8B1B9" font-family="ui-monospace, monospace" font-size="10">01 // WAREHOUSE MINTING</text>
+    <text x="16" y="54" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="13.5" font-weight="bold">SerialEngine (PHP 8.3)</text>
+    <text x="16" y="82" fill="#C7BCC0" font-family="ui-monospace, monospace" font-size="11">• SKU-BATCH-SEQ-HMAC8</text>
+    <text x="16" y="103" fill="#C7BCC0" font-family="ui-monospace, monospace" font-size="11">• HMAC-SHA256 Signing</text>
+    <text x="16" y="124" fill="#C7BCC0" font-family="ui-monospace, monospace" font-size="11">• Atomic Locked Ledger</text>
+  </g>
+
+  <g transform="translate(388,58)">
+    <rect width="320" height="145" fill="#151315" stroke="#3B3236"/>
+    <text x="16" y="26" fill="#9A8F93" font-family="ui-monospace, monospace" font-size="10">02 // ACTIVATION &amp; FRAUD GUARD</text>
+    <text x="16" y="54" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="13.5" font-weight="bold">Timing-Safe Verification</text>
+    <text x="16" y="82" fill="#C7BCC0" font-family="ui-monospace, monospace" font-size="11">• hash_equals() Validation</text>
+    <text x="16" y="103" fill="#C7BCC0" font-family="ui-monospace, monospace" font-size="11">• Duplicate Scan Alerting</text>
+    <text x="16" y="124" fill="#C7BCC0" font-family="ui-monospace, monospace" font-size="11">• Forgery Audit Trail</text>
+  </g>
+
+  <g transform="translate(753,58)">
+    <rect width="339" height="145" fill="#151315" stroke="#3B3236"/>
+    <text x="16" y="26" fill="#9A8F93" font-family="ui-monospace, monospace" font-size="10">03 // EXECUTIVE OPS CONSOLE</text>
+    <text x="16" y="54" fill="#FFFFFF" font-family="ui-monospace, monospace" font-size="13.5" font-weight="bold">REST API + Telemetry UI</text>
+    <text x="16" y="82" fill="#C7BCC0" font-family="ui-monospace, monospace" font-size="11">• Live Batch Issuance</text>
+    <text x="16" y="103" fill="#C7BCC0" font-family="ui-monospace, monospace" font-size="11">• Real-Time Anomaly Feed</text>
+    <text x="16" y="124" fill="#C7BCC0" font-family="ui-monospace, monospace" font-size="11">• Zero Framework Bloat</text>
+  </g>
+</svg>

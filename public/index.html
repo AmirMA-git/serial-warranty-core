@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CTO Warranty &amp; Anti-Counterfeit Operations Console</title>
+  <link rel="stylesheet" href="ops.css" />
+</head>
+<body>
+  <header class="ops-bar">
+    <div class="ops-left">
+      <span class="ops-badge">WARRANTY CORE // PHP 8.3</span>
+      <span class="ops-sub">HMAC-SHA256 SERIALIZED AUTHENTICITY &amp; B2B FULFILLMENT LEDGER</span>
+    </div>
+    <span class="ops-mode" id="api-mode">LEDGER ONLINE</span>
+  </header>
+
+  <main class="ops-grid">
+    <section class="kpi-row">
+      <div class="kpi"><span class="k-lbl">MINTED SERIALS</span><span class="k-val" id="m-minted">--</span></div>
+      <div class="kpi"><span class="k-lbl">VERIFIED ACTIVATIONS</span><span class="k-val ok" id="m-activated">--</span></div>
+      <div class="kpi"><span class="k-lbl">COUNTERFEIT ALERTS</span><span class="k-val warn" id="m-anomalies">--</span></div>
+      <div class="kpi"><span class="k-lbl">SIGNING ALGORITHM</span><span class="k-val mono-sm">HMAC-SHA256</span></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">SERIAL LEDGER &amp; BATCH VERIFICATION</div>
+      <div class="action-bar">
+        <input id="sku-input" value="PMB-PRO" aria-label="SKU" />
+        <input id="batch-input" value="27Q1" aria-label="Batch ID" />
+        <button id="mint-btn" type="button">MINT BATCH (5)</button>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>SERIAL CODE</th><th>SKU</th><th>STATUS</th><th>CUSTOMER</th><th>SCANS</th></tr>
+          </thead>
+          <tbody id="serials-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">COUNTERFEIT &amp; DUPLICATE-SCAN ANNUNCIATOR</div>
+      <div class="action-bar">
+        <input id="verify-input" placeholder="Enter serial to verify / test forgery" />
+        <button id="verify-btn" type="button">VERIFY</button>
+      </div>
+      <div id="verify-result" class="verify-banner">Awaiting verification command.</div>
+      <ul class="anomaly-list" id="anomaly-list"></ul>
+    </section>
+  </main>
+  <script src="ops.js"></script>
+</body>
+</html>
