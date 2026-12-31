@@ -8,15 +8,13 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-B66D77?style=flat-square" alt="MIT License" /></a>
 </p>
 
-**Strict-typed PHP 8.3 cryptographic anti-counterfeit serial minting, constant-time HMAC-SHA256 warranty activation, duplicate-scan fraud detection, and an executive operations dashboard.**
+Strict PHP 8.3 cryptographic serial minting (`HMAC-SHA256`), constant-time warranty verification, duplicate-scan fraud logging, and an operations dashboard with zero framework dependencies.
 
 ---
 
-## Overview & Business Problem
+## Background
 
-Physical product distributors and B2B commerce teams frequently face counterfeit labeling, unauthorized parallel imports, and manual paper-warranty errors.
-
-`serial-warranty-core` implements a clean, framework-free cryptographic serial engine (`SKU-BATCH-SEQ-HMAC8`) paired with a REST API and operations dashboard—allowing warehouse teams to mint verifiable label batches and immediately detect forged or cloned serial scans in production.
+Distributors and B2B commerce teams deal regularly with cloned product labels, gray-market imports, and paper warranty disputes. `serial-warranty-core` generates verifiable `SKU-BATCH-SEQ-HMAC8` serial batches at mint time, validates signatures with `hash_equals()`, and flags forged codes (`SIGNATURE_MISMATCH`), unknown serials (`UNREGISTERED_SERIAL`), or repeat activations (`DUPLICATE_ACTIVATION`) in an atomic locked ledger.
 
 <p align="center">
   <img src="docs/cto-engine.svg" alt="Serial Warranty Core Architecture" width="100%" />
@@ -24,7 +22,7 @@ Physical product distributors and B2B commerce teams frequently face counterfeit
 
 ---
 
-## Executive Operations Console Preview
+## Operations Dashboard
 
 <p align="center">
   <img src="docs/ops-preview.png" alt="Serial Warranty Core Operations Console" width="100%" />
@@ -32,18 +30,9 @@ Physical product distributors and B2B commerce teams frequently face counterfeit
 
 ---
 
-## Key Capabilities
-
-- **Cryptographic Serial Issuance (`src/SerialEngine.php`)**: Signs every serial payload (`SKU-BATCH-SEQ`) with server-side `HMAC-SHA256` and persists atomic locked ledger updates.
-- **Timing-Safe Authenticity Verification**: Uses constant-time `hash_equals()` signature checks to reject forged labels (`SIGNATURE_MISMATCH`) and unregistered numbers (`UNREGISTERED_SERIAL`).
-- **Duplicate-Scan Counterfeit Alerting**: Flags any second activation attempt on an already-claimed serial (`DUPLICATE_ACTIVATION`) and logs a timestamped anomaly record for operations review.
-- **Clean REST JSON API (`public/api.php`)**: Exposes `mint`, `activate`, and `telemetry` endpoints with zero external package dependencies.
-
----
-
 ## Quick Start
 
-### 1. Run PHP 8.3 Unit Assertions
+Run the PHP 8.3 lint and assertion suite:
 
 ```bash
 git clone https://github.com/AmirMA-git/serial-warranty-core.git
@@ -53,41 +42,47 @@ php -l src/SerialEngine.php public/api.php tests/SerialEngineTest.php
 php -d zend.assertions=1 tests/SerialEngineTest.php
 ```
 
-### 2. Start the Local Operations Console & API
+Start the local API and operations console:
 
 ```bash
 WARRANTY_HMAC_SECRET="replace-with-32-byte-production-secret" \
   php -S 127.0.0.1:8080 -t public
 ```
 
-Open `http://127.0.0.1:8080/` to mint batches, verify serials, and observe live counterfeit anomaly logging.
+Or run via Docker (`php:8.3-cli-alpine`):
+
+```bash
+docker build -t serial-warranty-core .
+docker run -p 8080:8080 -e WARRANTY_HMAC_SECRET="replace-with-32-byte-production-secret" serial-warranty-core
+```
 
 ### REST API Endpoints
 
-| Method & Endpoint | Request Payload | Purpose |
+| Method & Path | Payload | Behavior |
 | :--- | :--- | :--- |
-| `POST /api.php?action=mint` | `{"sku":"PMB-PRO","batch_id":"27Q1","count":10}` | Mint a cryptographically signed batch of serials. |
-| `POST /api.php?action=activate` | `{"serial":"PMBPRO-27Q1-0001-...","customer_ref":"CORP-01"}` | Validate HMAC signature and activate warranty (or log counterfeit alert). |
-| `GET /api.php?action=telemetry` | *(none)* | Return minted/activated counts, recent serials, and anomaly ledger. |
+| `POST /api.php?action=mint` | `{"sku":"PMB-PRO","batch_id":"27Q1","count":10}` | Mints a signed batch of serials into the ledger. |
+| `POST /api.php?action=activate` | `{"serial":"PMBPRO-27Q1-0001-...","customer_ref":"CORP-01"}` | Verifies HMAC signature and activates warranty, or logs a counterfeit anomaly. |
+| `GET /api.php?action=telemetry` | *(none)* | Returns minted/activated counts, recent serials, and anomaly events. |
 
 ---
 
-## Repository Structure
+## Repository Layout
 
 ```text
 serial-warranty-core/
-├── src/SerialEngine.php        # Strict PHP 8.3 HMAC serial minting & fraud engine
-├── public/api.php              # REST JSON API controller
-├── public/index.html           # Executive operations console markup
-├── public/ops.css              # Operations console stylesheet
-├── public/ops.js               # Live API client with preview fallback
-├── tests/SerialEngineTest.php  # Minting, HMAC, forgery & duplicate-scan tests
-├── docs/                       # Architecture SVG and console screenshot
-└── .github/workflows/ci.yml    # Automated PHP 8.3 lint & assertion CI
+├── src/SerialEngine.php        # Strict PHP 8.3 HMAC minting & verification core
+├── public/api.php              # REST JSON controller
+├── public/index.html           # Operations dashboard markup
+├── public/ops.css              # Dashboard styles
+├── public/ops.js               # API client with offline preview fallback
+├── tests/SerialEngineTest.php  # Minting, HMAC, forgery & replay assertions
+├── Dockerfile                  # PHP 8.3 Alpine runtime image
+├── docs/                       # Architecture SVG and dashboard screenshot
+└── .github/workflows/ci.yml    # PHP 8.3 CI pipeline
 ```
 
 ---
 
 ## License
 
-Released under the [MIT License](LICENSE). Maintained by [Amir M. Alimadadi](https://am-alimadadi.com).
+MIT License. See [LICENSE](LICENSE) and [SECURITY.md](SECURITY.md). Maintained by [Amir M. Alimadadi](https://am-alimadadi.com).
